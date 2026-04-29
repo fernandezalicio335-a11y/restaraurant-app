@@ -1,5 +1,5 @@
 import { createInvitation, getLatestInvitationByUserId } from '../models/invitationModel.js';
-import { createInvitedUser, findUserById, listUsers, updateUserStatus } from '../models/userModel.js';
+import { createInvitedUser, findUserById, listUsers, updateUserById, updateUserStatus } from '../models/userModel.js';
 import { sendInvitationEmail } from '../services/emailService.js';
 
 const buildInvitationUrl = (token) =>
@@ -35,6 +35,51 @@ export const inviteUser = async (req, res) => {
       return res.status(409).json({ message: 'Cet email existe deja.' });
     }
     return res.status(500).json({ message: 'Impossible d inviter cet employe.' });
+  }
+};
+
+export const updateUser = async (req, res) => {
+  try {
+    const user = await findUserById(req.params.id);
+    if (!user) {
+      return res.status(404).json({ message: 'Utilisateur introuvable.' });
+    }
+
+    const payload = {
+      nom: req.body.nom,
+      email: req.body.email,
+      role: req.body.role
+    };
+
+    if (payload.role !== undefined) {
+      if (!['admin', 'staff', 'cuisine'].includes(payload.role)) {
+        return res.status(400).json({ message: 'Role invalide.' });
+      }
+    }
+
+    if (payload.email !== undefined) {
+      const value = String(payload.email || '').trim();
+      if (!value) {
+        return res.status(400).json({ message: 'Email invalide.' });
+      }
+      payload.email = value;
+    }
+
+    if (payload.nom !== undefined) {
+      const value = String(payload.nom || '').trim();
+      if (!value) {
+        return res.status(400).json({ message: 'Nom invalide.' });
+      }
+      payload.nom = value;
+    }
+
+    const updated = await updateUserById(req.params.id, payload);
+    return res.json(updated);
+  } catch (error) {
+    if (String(error.message || '').includes('Duplicate')) {
+      return res.status(409).json({ message: 'Cet email existe deja.' });
+    }
+    return res.status(500).json({ message: 'Impossible de modifier cet utilisateur.' });
   }
 };
 

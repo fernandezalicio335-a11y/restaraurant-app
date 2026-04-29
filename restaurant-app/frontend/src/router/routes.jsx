@@ -12,6 +12,7 @@ import StaffTablesPage from '../pages/staff/StaffTablesPage.jsx';
 import StaffCommandesPage from '../pages/staff/StaffCommandesPage.jsx';
 import StaffNouvelleCommandePage from '../pages/staff/StaffNouvelleCommandePage.jsx';
 import CuisineTicketsPage from '../pages/cuisine/CuisineTicketsPage.jsx';
+import ProfilePage from '../pages/ProfilePage.jsx';
 import NotFoundPage from '../pages/NotFoundPage.jsx';
 
 function HomeRedirect() {
@@ -25,6 +26,10 @@ export default function AppRoutes() {
       <Route path="/" element={<HomeRedirect />} />
       <Route path="/login" element={<LoginPage />} />
       <Route path="/invitation/:token" element={<InvitationPage />} />
+
+      <Route element={<ProtectedRoute roles={['admin', 'staff', 'cuisine']} />}>
+        <Route path="/profile" element={<ProfilePage />} />
+      </Route>
 
       <Route element={<ProtectedRoute roles={['admin']} />}>
         <Route path="/admin/dashboard" element={<AdminDashboardPage />} />

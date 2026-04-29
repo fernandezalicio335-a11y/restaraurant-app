@@ -8,7 +8,6 @@ import Modal from '../../components/Modal.jsx';
 import { Skeleton } from '../../components/Loader.jsx';
 import api, { extractApiError } from '../../services/api';
 import { formatDateTime, statusLabelMap, statusToneMap } from '../../services/formatters.js';
-import { useToast } from '../../components/ToastProvider.jsx';
 
 export default function AdminHistoriquePage() {
   const [commandes, setCommandes] = useState([]);
@@ -17,7 +16,6 @@ export default function AdminHistoriquePage() {
   const [selected, setSelected] = useState(null);
   const [error, setError] = useState('');
   const [page, setPage] = useState(1);
-  const { pushToast } = useToast();
 
   const pageSize = 5;
 
@@ -191,9 +189,7 @@ export default function AdminHistoriquePage() {
             <button
               type="button"
               className="historique-icon-btn"
-              onClick={() =>
-                pushToast({ tone: 'info', title: 'Info', message: 'Cette action sera disponible bientôt.' })
-              }
+              onClick={loadCommandes}
             >
               <svg viewBox="0 0 24 24" width="18" height="18">
                 <path

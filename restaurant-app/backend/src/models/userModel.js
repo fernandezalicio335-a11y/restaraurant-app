@@ -67,6 +67,34 @@ export const updateUserStatus = async (id, actif) => {
   return findUserById(id);
 };
 
+export const updateUserById = async (id, { nom, email, role }) => {
+  const fields = [];
+  const params = [];
+
+  if (nom !== undefined) {
+    fields.push('nom = ?');
+    params.push(nom);
+  }
+
+  if (email !== undefined) {
+    fields.push('email = ?');
+    params.push(email);
+  }
+
+  if (role !== undefined) {
+    fields.push('role = ?');
+    params.push(role);
+  }
+
+  if (!fields.length) {
+    return findUserById(id);
+  }
+
+  params.push(id);
+  await pool.run(`UPDATE utilisateur SET ${fields.join(', ')} WHERE id_utilisateur = ?`, params);
+  return findUserById(id);
+};
+
 export const activateUserAccount = async (id, passwordHash) => {
   await pool.run(
     'UPDATE utilisateur SET mot_de_passe = ?, statut = "actif", actif = 1 WHERE id_utilisateur = ?',

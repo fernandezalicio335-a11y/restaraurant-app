@@ -1,6 +1,5 @@
 import { NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth.js';
-import { useToast } from './ToastProvider.jsx';
 
 const linksByRole = {
   admin: [
@@ -41,12 +40,11 @@ export default function Shell({
   topbarTabs = null
 }) {
   const { user, logout } = useAuth();
-  const { pushToast } = useToast();
   const navigate = useNavigate();
   const links = linksByRole[user?.role] || [];
 
   const handleProfileClick = () => {
-    pushToast({ tone: 'info', title: 'Profil', message: 'La page profil sera disponible bientôt.' });
+    navigate('/profile');
   };
 
   const iconByLabel = {

@@ -19,6 +19,7 @@ export default function AdminPersonnelPage() {
   const [inviteModal, setInviteModal] = useState(false);
   const [inviteForm, setInviteForm] = useState(inviteDefaults);
   const [disableModal, setDisableModal] = useState({ open: false, user: null });
+  const [editModal, setEditModal] = useState({ open: false, user: null, form: inviteDefaults, saving: false });
   const [error, setError] = useState('');
   const { pushToast } = useToast();
 
@@ -84,6 +85,53 @@ export default function AdminPersonnelPage() {
     if (!disableModal.user) return;
     await toggleStatus(disableModal.user);
     setDisableModal({ open: false, user: null });
+  };
+
+  const openEditModal = (user) => {
+    setEditModal({
+      open: true,
+      user,
+      saving: false,
+      form: {
+        nom: user?.nom || '',
+        email: user?.email || '',
+        role: user?.role || 'staff'
+      }
+    });
+  };
+
+  const closeEditModal = () => {
+    setEditModal({ open: false, user: null, form: inviteDefaults, saving: false });
+  };
+
+  const saveUserEdits = async () => {
+    if (!editModal.user) return;
+
+    const nom = String(editModal.form.nom || '').trim();
+    const email = String(editModal.form.email || '').trim();
+    const role = String(editModal.form.role || '').trim();
+
+    if (!nom) {
+      pushToast({ tone: 'error', title: 'Champ manquant', message: 'Le nom est requis.' });
+      return;
+    }
+
+    if (!email) {
+      pushToast({ tone: 'error', title: 'Champ manquant', message: "L'email est requis." });
+      return;
+    }
+
+    setEditModal((current) => ({ ...current, saving: true }));
+    try {
+      await api.put(`/users/${editModal.user.id_utilisateur}`, { nom, email, role });
+      pushToast({ tone: 'success', title: 'Utilisateur modifie', message: `${nom} a ete mis a jour.` });
+      closeEditModal();
+      loadUsers();
+    } catch (err) {
+      pushToast({ tone: 'error', title: 'Modification impossible', message: extractApiError(err) });
+    } finally {
+      setEditModal((current) => ({ ...current, saving: false }));
+    }
   };
 
   const staffCount = users.filter((u) => u.role === 'staff').length;
@@ -185,13 +233,7 @@ export default function AdminPersonnelPage() {
                               type="button"
                               className="personnel-action"
                               aria-label="Modifier"
-                              onClick={() =>
-                                pushToast({
-                                  tone: 'info',
-                                  title: 'Bientôt disponible',
-                                  message: 'La modification des profils sera disponible dans une prochaine version.'
-                                })
-                              }
+                              onClick={() => openEditModal(user)}
                             >
                               <svg viewBox="0 0 24 24" width="18" height="18">
                                 <path
@@ -337,6 +379,71 @@ export default function AdminPersonnelPage() {
             RETOUR
           </button>
         </div>
+      </Modal>
+
+      <Modal
+        open={editModal.open}
+        title="Modifier l'employe"
+        onClose={closeEditModal}
+        className="personnel-modal--invite"
+        closeIcon
+        footer={
+          <>
+            <Button
+              className="personnel-invite__primary"
+              variant="secondary"
+              onClick={saveUserEdits}
+              disabled={editModal.saving}
+            >
+              ENREGISTRER
+            </Button>
+            <Button
+              className="personnel-invite__secondary"
+              variant="ghost"
+              onClick={closeEditModal}
+              disabled={editModal.saving}
+            >
+              ANNULER
+            </Button>
+          </>
+        }
+      >
+        <form className="stack" onSubmit={(event) => {
+          event.preventDefault();
+          saveUserEdits();
+        }}>
+          <Input
+            label="NOM COMPLET"
+            placeholder="ex: Marc Lefort"
+            value={editModal.form.nom}
+            onChange={(event) =>
+              setEditModal((current) => ({ ...current, form: { ...current.form, nom: event.target.value } }))
+            }
+          />
+          <Input
+            label="EMAIL PROFESSIONNEL"
+            placeholder="m.lefort@restoacker.com"
+            type="email"
+            value={editModal.form.email}
+            onChange={(event) =>
+              setEditModal((current) => ({ ...current, form: { ...current.form, email: event.target.value } }))
+            }
+          />
+          <label className="field">
+            <span className="field__label">ROLE ASSIGNE</span>
+            <select
+              className="select"
+              value={editModal.form.role}
+              onChange={(event) =>
+                setEditModal((current) => ({ ...current, form: { ...current.form, role: event.target.value } }))
+              }
+            >
+              <option value="staff">Serveur</option>
+              <option value="cuisine">Cuisinier</option>
+              <option value="admin">Gerant</option>
+            </select>
+          </label>
+        </form>
       </Modal>
     </Shell>
   );
