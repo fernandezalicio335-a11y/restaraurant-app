@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Commande #043 - Table 1</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.5.2/flowbite.min.css"
+    />
+
+    <style>
+      :root {
+        --bg: #f3f3f3;
+        --card: #fff;
+        --border: #cfcfcf;
+        --text: #1c1c1c;
+        --muted: #6b6b6b;
+        --brand: #222;
+        --danger: #b13a2f;
+        --danger-2: #9c2f25;
+        --primary: #1e5fa2;
+        --primary-2: #114f8b;
+      }
+
+      html,
+      body {
+        height: 100%;
+        font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif !important;
+        background: var(--bg) !important;
+        color: var(--text) !important;
+      }
+
+      .page {
+        min-height: 100vh;
+        padding: 18px 26px 32px;
+      }
+
+      .topbar {
+        height: 44px;
+        background: #fff;
+        border: 1px solid #bdbdbd;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 10px;
+      }
+
+      .topbar__brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 800;
+        letter-spacing: 0.03em;
+        font-size: 12px;
+        text-transform: uppercase;
+        color: #111;
+      }
+
+      .topbar__brand-logo {
+        width: 32px;
+        height: 32px;
+        border-radius: 6px;
+        background: #b13a2f;
+        display: grid;
+        place-items: center;
+        color: #fff;
+        font-weight: 900;
+        font-size: 12px;
+      }
+
+      .topbar__tabs {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .topbar__tab {
+        height: 30px;
+        display: inline-flex;
+        align-items: center;
+        padding: 0 12px;
+        border: 1px solid #bdbdbd;
+        background: transparent;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #333;
+      }
+
+      .topbar__tab--active {
+        background: #7a2f2a;
+        border-color: #7a2f2a;
+        color: #fff;
+      }
+
+      .topbar__right {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .topbar__tab--small {
+        height: 28px;
+        padding: 0 10px;
+        font-size: 10px;
+      }
+
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 18px 0 8px;
+      }
+
+      .header-title {
+        font-size: 22px;
+        font-weight: 800;
+        color: #222;
+      }
+
+      .header-status {
+        background: rgba(217, 83, 79, 0.15);
+        color: #d9534f;
+        padding: 6px 12px;
+        border-radius: 4px;
+        font-size: 11px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+
+      .header-actions-right {
+        margin-left: auto;
+        display: flex;
+        gap: 8px;
+      }
+
+      .btn {
+        padding: 8px 16px;
+        border: 1px solid #bdbdbd;
+        font-weight: 800;
+        font-size: 11px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        cursor: pointer;
+        border-radius: 4px;
+      }
+
+      .btn--ghost {
+        background: #fff;
+        color: #d9534f;
+        border-color: #d9534f;
+      }
+
+      .btn--danger {
+        background: #d9534f;
+        color: #fff;
+        border-color: #d9534f;
+      }
+
+      .cat-tabs {
+        display: flex;
+        gap: 24px;
+        margin: 20px 0 16px;
+        border-bottom: 1px solid #e5e5e5;
+      }
+
+      .cat-tab {
+        padding: 8px 0;
+        font-size: 11px;
+        font-weight: 800;
+        text-transform: uppercase;
+        color: #666;
+        cursor: pointer;
+        border-bottom: 2px solid transparent;
+        margin-bottom: -1px;
+      }
+
+      .cat-tab--active {
+        color: #d9534f;
+        border-bottom-color: #d9534f;
+      }
+
+      .menu-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        gap: 16px;
+      }
+
+      .dish-card {
+        background: #fff;
+        border: 1px solid #bdbdbd;
+        border-radius: 8px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .dish-card__img {
+        width: 100%;
+        height: 100px;
+        object-fit: cover;
+      }
+
+      .dish-card__body {
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        flex: 1 1 auto;
+      }
+
+      .dish-card__name {
+        font-weight: 800;
+        font-size: 12px;
+        text-transform: uppercase;
+        color: #333;
+      }
+
+      .dish-card__price {
+        font-weight: 900;
+        font-size: 14px;
+        color: #222;
+      }
+
+      .dish-card__add {
+        background: #d9534f;
+        color: #fff;
+        border: none;
+        padding: 6px;
+        border-radius: 4px;
+        font-weight: 900;
+        font-size: 12px;
+        text-transform: uppercase;
+        cursor: pointer;
+      }
+
+      .recap {
+        background: #fff;
+        border: 1px solid #bdbdbd;
+        border-radius: 8px;
+        padding: 18px;
+        margin-top: 24px;
+      }
+
+      .recap__title {
+        font-weight: 800;
+        font-size: 14px;
+        text-transform: uppercase;
+        margin-bottom: 16px;
+      }
+
+      .recap__item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 0;
+        border-bottom: 1px solid #e5e5e5;
+      }
+
+      .recap__item:last-child {
+        border-bottom: 0;
+      }
+
+      .recap__item-name {
+        font-weight: 600;
+        font-size: 12px;
+        color: #333;
+      }
+
+      .recap__item-price {
+        font-weight: 800;
+        font-size: 12px;
+        color: #222;
+      }
+
+      .recap__qty {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .recap__qty-btn {
+        width: 24px;
+        height: 24px;
+        border: 1px solid #bdbdbd;
+        background: #fff;
+        border-radius: 4px;
+        font-weight: 900;
+        cursor: pointer;
+      }
+
+      .recap__qty-val {
+        min-width: 20px;
+        text-align: center;
+        font-weight: 800;
+        font-size: 12px;
+      }
+
+      .recap__remove {
+        width: 20px;
+        height: 20px;
+        border: 0;
+        background: transparent;
+        color: #999;
+        font-weight: 900;
+        cursor: pointer;
+      }
+
+      .recap__total {
+        margin-top: 12px;
+        padding-top: 12px;
+        border-top: 1px solid #e5e5e5;
+        display: flex;
+        justify-content: space-between;
+        font-weight: 900;
+        font-size: 14px;
+        text-transform: uppercase;
+      }
+
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.55);
+        display: grid;
+        place-items: center;
+        padding: 20px;
+        z-index: 40;
+      }
+
+      .modal {
+        width: min(420px, calc(100vw - 40px));
+        background: #fff;
+        border: 1px solid rgba(0, 0, 0, 0.25);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.30);
+        border-radius: 4px;
+      }
+
+      .modal__header {
+        padding: 18px 18px 0;
+        font-weight: 900;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+
+      .modal__body {
+        padding: 12px 18px 0;
+      }
+
+      .modal__footer {
+        display: grid;
+        gap: 10px;
+        padding: 18px;
+      }
+
+      .modal__confirm {
+        height: 46px;
+        background: #d9534f;
+        border: 1px solid #d9534f;
+        color: #fff;
+        font-weight: 900;
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        border-radius: 4px;
+      }
+
+      .modal__cancel {
+        height: 46px;
+        background: #ededed;
+        border: 1px solid #d0d0d0;
+        color: #222;
+        font-weight: 900;
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        border-radius: 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <div class="topbar">
+        <div class="topbar__brand">
+          <div class="topbar__brand-logo">RA</div>
+          <span>RESTOACKER</span>
+        </div>
+
+        <div class="topbar__tabs">
+          <div class="topbar__tab">MENU PERSONNEL</div>
+        </div>
+
+        <div class="topbar__right">
+          <div class="topbar__tab topbar__tab--small">PROFIL</div>
+          <div class="topbar__tab topbar__tab--small">DÉCONNEXION</div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="header-title">Commande #043 - Table 1</div>
+        <div class="header-status">EN ATTENTE</div>
+        <div class="header-actions-right">
+          <button class="btn btn--ghost">Annuler</button>
+          <button class="btn btn--danger">Envoyer en cuisine</button>
+        </div>
+      </div>
+
+      <div class="cat-tabs">
+        <div class="cat-tab cat-tab--active">ENTRÉES</div>
+        <div class="cat-tab">PLATS</div>
+        <div class="cat-tab">DESSERTS</div>
+        <div class="cat-tab">BOISSONS</div>
+        <div class="cat-tab">VINS</div>
+      </div>
+
+      <div class="menu-grid">
+        <div class="dish-card">
+          <img class="dish-card__img" src="https://via.placeholder.com/180x100/eee/999?text=SOUPE" alt="Soupe à l'oignon" />
+          <div class="dish-card__body">
+            <div class="dish-card__name">Soupe à l'oignon</div>
+            <div class="dish-card__price">8,50 €</div>
+            <button class="dish-card__add">+</button>
+          </div>
+        </div>
+        <div class="dish-card">
+          <img class="dish-card__img" src="https://via.placeholder.com/180x100/eee/999?text=ESCARGOTS" alt="Escargots (x6)" />
+          <div class="dish-card__body">
+            <div class="dish-card__name">Escargots (x6)</div>
+            <div class="dish-card__price">12,00 €</div>
+            <button class="dish-card__add">+</button>
+          </div>
+        </div>
+        <div class="dish-card">
+          <img class="dish-card__img" src="https://via.placeholder.com/180x100/eee/999?text=FOIE" alt="Foie Gras Maison" />
+          <div class="dish-card__body">
+            <div class="dish-card__name">Foie Gras Maison</div>
+            <div class="dish-card__price">18,00 €</div>
+            <button class="dish-card__add">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="recap">
+        <div class="recap__title">Récapitulatif</div>
+        <div class="recap__item">
+          <div class="recap__item-name">Soupe à l'oignon</div>
+          <div class="recap__qty">
+            <button class="recap__qty-btn">-</button>
+            <span class="recap__qty-val">2</span>
+            <button class="recap__qty-btn">+</button>
+          </div>
+          <div class="recap__item-price">17,00 €</div>
+          <button class="recap__remove">×</button>
+        </div>
+        <div class="recap__item">
+          <div class="recap__item-name">Escargots (x6)</div>
+          <div class="recap__qty">
+            <button class="recap__qty-btn">-</button>
+            <span class="recap__qty-val">1</span>
+            <button class="recap__qty-btn">+</button>
+          </div>
+          <div class="recap__item-price">12,00 €</div>
+          <button class="recap__remove">×</button>
+        </div>
+        <div class="recap__total">
+          <span>Total</span>
+          <span>29,00 €</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-backdrop">
+      <div class="modal">
+        <div class="modal__header">Confirmer l'envoi</div>
+        <div class="modal__body">
+          Voulez-vous envoyer les articles suivants en cuisine ?
+          <ul style="margin-top: 12px; padding-left: 20px; font-size: 12px; color: #666;">
+            <li>Soupe à l'oignon x2</li>
+            <li>Escargots (x6) x1</li>
+          </ul>
+        </div>
+        <div class="modal__footer">
+          <button class="modal__cancel">Modifier</button>
+          <button class="modal__confirm">Envoyer</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.5.2/flowbite.min.js"></script>
+  </body>
+</html>
